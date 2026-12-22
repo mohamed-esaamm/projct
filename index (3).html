@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة الحروف اليدوية والفنون</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1D5A5B;
+    --primary-dark: #144142;
+    --accent: #B4532A;
+    --accent-hover: #96421f;
+    --bg: #FAF6F0;
+    --surface: #FFFFFF;
+    --border: #E6DDD0;
+    --text: #1F2421;
+    --muted: #6C655D;
+    --input-bg: #F6F1E9;
+    --card-1: #D9A77E;
+    --card-2: #9ABCB9;
+    --card-3: #C98B6E;
+    --card-4: #E5C99B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+  body { background-color: var(--bg); color: var(--text); min-height: 100vh; }
+  
+  /* Navbar */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand { font-size: 20px; font-weight: 800; color: var(--primary); cursor: pointer; }
+  nav { display: flex; gap: 24px; align-items: center; }
+  nav a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; cursor: pointer; transition: 0.2s; }
+  nav a:hover, nav a.active { color: var(--accent); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  
+  /* Buttons */
+  .btn {
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-hover); }
+  .btn-outline { background: transparent; border-color: var(--primary); color: var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+  .btn-white-outline { background: transparent; border-color: #fff; color: #fff; }
+  .btn-white-outline:hover { background: rgba(255,255,255,0.15); }
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
+  .btn-full { width: 100%; }
+
+  /* Container */
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+  .page { display: none; animation: fadeIn 0.25s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Hero */
+  .hero {
+    background: var(--primary);
+    border-radius: 24px;
+    padding: 48px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .hero h1 { font-size: 40px; line-height: 1.3; margin-bottom: 16px; font-weight: 800; }
+  .hero p { font-size: 17px; opacity: 0.9; margin-bottom: 28px; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-media {
+    background: rgba(255,255,255,0.1);
+    border-radius: 18px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  /* Filter Pills */
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 28px; }
+  .pill {
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .pill.active, .pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Search */
+  .search-box {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 15px;
+    margin-top: 16px;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--primary); }
+
+  /* Section Titles */
+  .section-title { font-size: 26px; font-weight: 800; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* Grids & Cards */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
+  .card-img { height: 150px; width: 100%; }
+  .c1 { background: var(--card-1); } .c2 { background: var(--card-2); } .c3 { background: var(--card-3); } .c4 { background: var(--card-4); }
+  .card-body { padding: 18px; }
+  .card-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .card-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .badge-free { color: var(--primary); font-weight: 700; font-size: 14px; }
+
+  /* Stat Cards */
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    text-align: right;
+  }
+  .stat-num { font-size: 32px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+  .stat-label { font-size: 14px; color: var(--muted); font-weight: 600; }
+
+  /* Auth Layout */
+  .auth-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 960px;
+    margin: 40px auto;
+  }
+  .auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 36px;
+  }
+  .auth-center { max-width: 480px; margin: 50px auto; }
+  .auth-side {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 22px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .auth-side h2 { font-size: 34px; margin-bottom: 14px; }
+  .auth-side p { opacity: 0.9; font-size: 16px; line-height: 1.7; }
+
+  /* Forms */
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    font-size: 14px;
+    outline: none;
+  }
+  .form-control:focus { border-color: var(--primary); background: #fff; }
+  textarea.form-control { min-height: 110px; resize: vertical; }
+  .otp-inputs { display: flex; gap: 10px; justify-content: center; margin: 24px 0; direction: ltr; }
+  .otp-box {
+    width: 52px; height: 58px; text-align: center; font-size: 22px; font-weight: 700;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--input-bg);
+  }
+  .otp-box:focus { border-color: var(--accent); outline: none; background: #fff; }
+
+  /* Progress */
+  .progress-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 10px 0 16px; }
+  .progress-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+
+  /* Lessons */
+  .lesson-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .lesson-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; margin-left: 12px;
+  }
+  .num-done { background: var(--primary); color: #fff; }
+  .num-next { background: var(--accent); color: #fff; }
+  .num-lock { background: var(--border); color: var(--muted); }
+
+  /* Tables */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 16px 20px; text-align: right; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--input-bg); font-weight: 700; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+
+  /* Chat */
+  .chat-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; min-height: 520px; }
+  .chat-list-item {
+    background: var(--input-bg);
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .chat-list-item.active { border-color: var(--primary); background: #fff; }
+  .chat-box { display: flex; flex-direction: column; height: 100%; }
+  .chat-messages { flex: 1; padding: 20px 0; display: flex; flex-direction: column; gap: 14px; min-height: 300px; }
+  .msg { max-width: 75%; padding: 12px 18px; border-radius: 16px; font-size: 14px; }
+  .msg-in { background: var(--input-bg); align-self: flex-start; border-top-right-radius: 4px; }
+  .msg-out { background: var(--primary); color: #fff; align-self: flex-end; border-top-left-radius: 4px; }
+  .chat-input-row { display: flex; gap: 10px; margin-top: auto; }
+
+  /* Certificate */
+  .certificate {
+    background: #fff;
+    border: 3px solid var(--primary);
+    border-radius: 22px;
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 900px;
+    margin: 20px auto;
+  }
+  .cert-name { font-size: 42px; font-weight: 800; color: var(--accent); margin: 20px 0; }
+
+  /* Order Tracking */
+  .steps-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 20px 0 36px; }
+  .step-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .step-box.done { border-color: var(--primary); }
+  .step-box.active { border-color: var(--accent); }
+  .step-status { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .step-box.done .step-status { color: var(--primary); }
+  .step-box.active .step-status { color: var(--accent); }
+
+  /* Alerts & Helpers */
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+  .note-item { background: var(--input-bg); padding: 14px 18px; border-radius: 12px; margin-bottom: 10px; font-size: 14px; }
+  .link-accent { color: var(--accent); font-weight: 700; cursor: pointer; text-decoration: none; }
+  .text-primary { color: var(--primary); font-weight: 700; }
+  .text-accent { color: var(--accent); font-weight: 700; }
+  .text-muted { color: var(--muted); }
+  .upload-zone {
+    border: 2px dashed var(--border);
+    background: var(--input-bg);
+    border-radius: 14px;
+    padding: 36px;
+    text-align: center;
+    color: var(--muted);
+    margin: 12px 0;
+  }
+  .toast {
+    position: fixed; bottom: 24px; left: 24px; background: var(--primary); color: #fff;
+    padding: 12px 22px; border-radius: 12px; font-weight: 600; display: none; z-index: 999;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .avatar-circle {
+    width: 84px; height: 84px; border-radius: 50%; background: var(--card-1);
+    color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+  }
+  @media (max-width: 900px) {
+    .grid-4, .grid-3, .steps-5 { grid-template-columns: repeat(2, 1fr); }
+    .hero, .auth-split, .chat-layout, .grid-2 { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+  @media print {
+    header, .no-print { display: none !important; }
+    .certificate { border-width: 4px; margin: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="go('home')">منصة الحروف اليدوية والفنون</div>
+  <nav id="main-nav">
+    <a onclick="go('home')" data-nav="home" class="active">الرئيسية</a>
+    <a onclick="go('courses')" data-nav="courses">الدورات</a>
+    <a onclick="go('workshops')" data-nav="workshops">الورش</a>
+    <a onclick="go('artisans')" data-nav="artisans">الحرفيون</a>
+    <a onclick="go('my-courses')" data-nav="my-courses">دوراتي</a>
+    <a onclick="go('teacher-dashboard')" data-nav="teacher-dashboard">لوحة المعلم</a>
+    <a onclick="go('support')" data-nav="support">الدعم</a>
+    <a onclick="go('admin-dashboard')" data-nav="admin-dashboard">لوحة الإدارة</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn btn-outline btn-sm" onclick="go('account')">حسابي</button>
+    <button class="btn btn-outline btn-sm" onclick="go('login')">تسجيل الدخول</button>
+    <button class="btn btn-accent btn-sm" onclick="go('register')">إنشاء حساب</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. الرئيسية -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div>
+        <h1>تعلّم الحرف اليدوية والفنون من أهلها</h1>
+        <p>دورات يقدمها معلمون، وورش تدريبية، وحرفيون يشاركون خبراتهم وأعمالهم.</p>
+        <div class="hero-btns">
+          <button class="btn btn-accent" onclick="go('courses')">تصفح الدورات</button>
+          <button class="btn btn-white-outline" onclick="go('register')">انضم كمعلم أو حرفي</button>
+        </div>
+      </div>
+      <div class="hero-media">صورة الغلاف</div>
+    </div>
+
+    <div class="pills">
+      <button class="pill" onclick="filterHome('خزف')">خزف</button>
+      <button class="pill" onclick="filterHome('تطريز')">تطريز</button>
+      <button class="pill" onclick="filterHome('نجارة')">نجارة</button>
+      <button class="pill" onclick="filterHome('رسم')">رسم</button>
+      <button class="pill" onclick="filterHome('جلديات')">جلديات</button>
+      <button class="pill" onclick="filterHome('نسيج')">نسيج</button>
+    </div>
+
+    <div class="section-title">
+      <span>دورات مميزة</span>
+      <a class="link-accent" style="font-size:15px" onclick="go('courses')">عرض الكل</a>
+    </div>
+    <div class="grid-4" style="margin-bottom:44px">
+      <div class="card" onclick="go('course-detail')" style="cursor:pointer">
+        <div class="card-img c1"></div>
+        <div class="card-body">
+          <div class="card-title">أساسيات الخزف</div>
+          <div class="card-meta">أ. سلمى · 12 درس</div>
+        </div>
+      </div>
+      <div class="card" onclick="go('course-detail')" style="cursor:pointer">
+        <div class="card-img c2"></div>
+        <div class="card-body">
+          <div class="card-title">التطريز اليدوي</div>
+          <div class="card-meta">أ. هدى · 9 دروس</div>
+        </div>
+      </div>
+      <div class="card" onclick="go('course-detail')" style="cursor:pointer">
+        <div class="card-img c3"></div>
+        <div class="card-body">
+          <div class="card-title">النحت على الخشب</div>
+          <div class="card-meta">م. كريم · 15 درس</div>
+        </div>
+      </div>
+      <div class="card" onclick="go('course-detail')" style="cursor:pointer">
+        <div class="card-img c4"></div>
+        <div class="card-body">
+          <div class="card-title">الرسم بالألوان المائية</div>
+          <div class="card-meta">أ. نور · 10 دروس</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>ورش قادمة</span>
+      <a class="link-accent" style="font-size:15px" onclick="go('workshops')">عرض الكل</a>
+    </div>
+    <div class="grid-3">
+      <div class="card" onclick="go('workshops')" style="cursor:pointer">
+        <div class="card-img c1"></div>
+        <div class="card-body">
+          <div class="card-title">ورشة الفخار</div>
+          <div class="card-meta">الخميس · 5 م</div>
+        </div>
+      </div>
+      <div class="card" onclick="go('workshops')" style="cursor:pointer">
+        <div class="card-img c2"></div>
+        <div class="card-body">
+          <div class="card-title">ورشة الجلد</div>
+          <div class="card-meta">السبت · 3 م</div>
+        </div>
+      </div>
+      <div class="card" onclick="go('workshops')" style="cursor:pointer">
+        <div class="card-img c3"></div>
+        <div class="card-body">
+          <div class="card-title">ورشة النسيج</div>
+          <div class="card-meta">الأحد · 6 م</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. كل الدورات -->
+  <section id="page-courses" class="page">
+    <h1 class="section-title">كل الدورات</h1>
+    <input type="text" id="course-search" class="search-box" placeholder="ابحث عن دورة" oninput="renderCourses()">
+    <div class="pills" id="course-pills">
+      <button class="pill active" onclick="setCourseFilter('الكل', this)">الكل</button>
+      <button class="pill" onclick="setCourseFilter('خزف', this)">خزف</button>
+      <button class="pill" onclick="setCourseFilter('تطريز', this)">تطريز</button>
+      <button class="pill" onclick="setCourseFilter('نجارة', this)">نجارة</button>
+      <button class="pill" onclick="setCourseFilter('رسم', this)">رسم</button>
+      <button class="pill" onclick="setCourseFilter('جلديات', this)">جلديات</button>
+    </div>
+    <div class="grid-4" id="courses-grid"></div>
+  </section>
+
+  <!-- 3. تفاصيل الدورة -->
+  <section id="page-course-detail" class="page">
+    <div class="grid-2" style="grid-template-columns: 1.5fr 1fr; align-items:start">
+      <div>
+        <h1 style="font-size:34px; margin-bottom:10px">أساسيات الخزف</h1>
+        <p class="text-muted" style="margin-bottom:14px">المعلم: أ. سلمى · 12 درس · 128 متعلم</p>
+        <p style="margin-bottom:28px; line-height:1.8">تعلم تجهيز الطين وتشكيله وحرقه وتلوينه خطوة بخطوة، مع مشاريع تطبيقية.</p>
+        <h2 style="font-size:22px; margin-bottom:16px">محتوى الدورة</h2>
+        <div class="lesson-item">
+          <div><span class="lesson-num num-done">1</span><strong>تجهيز الطين</strong></div>
+          <span class="text-primary">مكتمل · 8 د</span>
+        </div>
+        <div class="lesson-item">
+          <div><span class="lesson-num num-done">2</span><strong>التشكيل باليد</strong></div>
+          <span class="text-primary">مكتمل · 14 د</span>
+        </div>
+        <div class="lesson-item">
+          <div><span class="lesson-num num-next">3</span><strong>الحرق والتلوين</strong></div>
+          <span class="text-accent">التالي · 11 د</span>
+        </div>
+        <div class="lesson-item">
+          <div><span class="lesson-num num-lock">4</span><strong>التشطيب</strong></div>
+          <span class="text-muted">مغلق · 9 د</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="card-img c1" style="border-radius:14px; height:190px; margin-bottom:18px"></div>
+        <div style="display:flex; justify-content:space-between; font-weight:700">
+          <span>تقدمك</span>
+          <span class="text-accent">40%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+        <button class="btn btn-accent btn-full" onclick="toast('جاري فتح الدرس: الحرق والتلوين')">متابعة التعلم</button>
+        <p class="text-muted" style="text-align:center; font-size:13px; margin-top:12px">شهادة إتمام بعد آخر درس</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. دوراتي وشهاداتي -->
+  <section id="page-my-courses" class="page">
+    <h1 class="section-title">دوراتي وشهاداتي</h1>
+    <div class="grid-3" style="margin-bottom:32px">
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">دورات جارية</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">دورات مكتملة</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">شهادات</div></div>
+    </div>
+
+    <h2 style="font-size:22px; margin-bottom:16px">قيد التعلم</h2>
+    <div class="grid-3" style="margin-bottom:36px">
+      <div class="card">
+        <div class="card-img c1"></div>
+        <div class="card-body">
+          <div class="card-title">أساسيات الخزف</div>
+          <div class="card-meta">تقدمك 40%</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+          <button class="btn btn-outline btn-full btn-sm" onclick="go('course-detail')">متابعة</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img c2"></div>
+        <div class="card-body">
+          <div class="card-title">التطريز اليدوي</div>
+          <div class="card-meta">تقدمك 75%</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+          <button class="btn btn-outline btn-full btn-sm" onclick="go('course-detail')">متابعة</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img c3"></div>
+        <div class="card-body">
+          <div class="card-title">النحت على الخشب</div>
+          <div class="card-meta">تقدمك 15%</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:15%"></div></div>
+          <button class="btn btn-outline btn-full btn-sm" onclick="go('course-detail')">متابعة</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size:22px; margin-bottom:16px">الشهادات</h2>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>الدورة</th><th>تاريخ الإتمام</th><th>الشهادة</th></tr></thead>
+        <tbody>
+          <tr><td>الألوان المائية</td><td>2026-10-12</td><td><a class="link-accent" onclick="showCert('الألوان المائية','أ. نور','2026-10-12')">عرض وتحميل</a></td></tr>
+          <tr><td>الجلديات للمبتدئين</td><td>2026-11-03</td><td><a class="link-accent" onclick="showCert('الجلديات للمبتدئين','أ. رامي','2026-11-03')">عرض وتحميل</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. شهادة إتمام -->
+  <section id="page-certificate" class="page">
+    <div class="section-title no-print">
+      <span>شهادة إتمام</span>
+      <button class="btn btn-accent" onclick="window.print()">تحميل PDF</button>
+    </div>
+    <div class="certificate">
+      <div style="font-size:20px; font-weight:800; color:var(--primary); margin-bottom:14px">منصة الحروف اليدوية والفنون</div>
+      <h1 style="font-size:34px; margin-bottom:18px">شهادة إتمام دورة</h1>
+      <p class="text-muted">تشهد المنصة بأن</p>
+      <div class="cert-name">مريم أحمد</div>
+      <p class="text-muted">قد أتمّت بنجاح دورة</p>
+      <h2 id="cert-course" style="font-size:28px; margin:16px 0">أساسيات الخزف</h2>
+      <p id="cert-meta" class="text-muted">المعلم: أ. سلمى · 2026-12-10</p>
+    </div>
+  </section>
+
+  <!-- 6. الورش التدريبية -->
+  <section id="page-workshops" class="page">
+    <h1 class="section-title">الورش التدريبية</h1>
+    <div class="pills">
+      <button class="pill active" onclick="setWorkshopFilter('القادمة', this)">القادمة</button>
+      <button class="pill" onclick="setWorkshopFilter('حضرتها', this)">حضرتها</button>
+      <button class="pill" onclick="setWorkshopFilter('الكل', this)">الكل</button>
+    </div>
+    <div class="grid-3" id="workshops-grid"></div>
+  </section>
+
+  <!-- 7. دليل الحرفيين -->
+  <section id="page-artisans" class="page">
+    <h1 class="section-title">دليل الحرفيين</h1>
+    <input type="text" id="artisan-search" class="search-box" placeholder="ابحث عن حرفي أو حرفة" oninput="renderArtisans()">
+    <div class="pills">
+      <button class="pill active" onclick="setArtisanFilter('الكل', this)">الكل</button>
+      <button class="pill" onclick="setArtisanFilter('خزف', this)">خزف</button>
+      <button class="pill" onclick="setArtisanFilter('تطريز', this)">تطريز</button>
+      <button class="pill" onclick="setArtisanFilter('نجارة', this)">نجارة</button>
+      <button class="pill" onclick="setArtisanFilter('رسم', this)">رسم</button>
+      <button class="pill" onclick="setArtisanFilter('جلديات', this)">جلديات</button>
+    </div>
+    <div class="grid-4" id="artisans-grid"></div>
+  </section>
+
+  <!-- 8. ملف الحرفي -->
+  <section id="page-artisan-profile" class="page">
+    <div class="panel" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:32px">
+      <div style="display:flex; align-items:center; gap:20px">
+        <div class="avatar-circle">صورة</div>
+        <div>
+          <h1 style="font-size:26px; margin-bottom:4px">ورشة الحرفي أحمد</h1>
+          <p class="text-muted">خزف ونجارة · مشاركة الخبرات والأعمال</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px">
+        <button class="btn btn-outline" onclick="go('support')">مشاركة خبرة</button>
+        <button class="btn btn-accent" onclick="toast('تم إرسال طلب التصنيع بنجاح')">طلب تصنيع</button>
+      </div>
+    </div>
+
+    <h2 style="font-size:22px">تتبع الطلب #1024</h2>
+    <div class="steps-5">
+      <div class="step-box done"><div class="step-status">تم</div><div><strong>1. طلب من العميل</strong></div></div>
+      <div class="step-box done"><div class="step-status">تم</div><div><strong>2. دراسة الطلب</strong></div></div>
+      <div class="step-box active"><div class="step-status">جارٍ</div><div><strong>3. توفير الخامات</strong></div></div>
+      <div class="step-box"><div class="step-status text-muted">قريباً</div><div><strong>4. تصنيع المنتج</strong></div></div>
+      <div class="step-box"><div class="step-status text-muted">قريباً</div><div><strong>5. توصيل المنتج</strong></div></div>
+    </div>
+
+    <h2 style="font-size:22px; margin-bottom:16px">أعمال الحرفي</h2>
+    <div class="grid-4">
+      <div class="card"><div class="card-img c1"></div><div class="card-body"><div class="card-title">مزهرية يدوية</div><button class="btn btn-outline btn-full btn-sm" onclick="go('support')">تواصل ودعم</button></div></div>
+      <div class="card"><div class="card-img c2"></div><div class="card-body"><div class="card-title">طاولة خشب</div><button class="btn btn-outline btn-full btn-sm" onclick="go('support')">تواصل ودعم</button></div></div>
+      <div class="card"><div class="card-img c3"></div><div class="card-body"><div class="card-title">أطباق ملونة</div><button class="btn btn-outline btn-full btn-sm" onclick="go('support')">تواصل ودعم</button></div></div>
+      <div class="card"><div class="card-img c4"></div><div class="card-body"><div class="card-title">إطار منحوت</div><button class="btn btn-outline btn-full btn-sm" onclick="go('support')">تواصل ودعم</button></div></div>
+    </div>
+  </section>
+
+  <!-- 9. لوحة المعلم -->
+  <section id="page-teacher-dashboard" class="page">
+    <div class="section-title">
+      <span>لوحة المعلم</span>
+      <button class="btn btn-accent" onclick="go('add-course')">إضافة دورة أو محتوى</button>
+    </div>
+    <div class="grid-4" style="margin-bottom:28px">
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">دورات</div></div>
+      <div class="stat-card"><div class="stat-num">182</div><div class="stat-label">متعلم</div></div>
+      <div class="stat-card"><div class="stat-num">4.8</div><div class="stat-label">متوسط التقييم</div></div>
+      <div class="stat-card"><div class="stat-num">7</div><div class="stat-label">ملاحظات جديدة</div></div>
+    </div>
+    <div class="grid-2" style="grid-template-columns: 1.4fr 1fr; align-items:start">
+      <div class="panel">
+        <h2 style="font-size:20px; margin-bottom:16px">دوراتي</h2>
+        <table>
+          <tbody>
+            <tr><td><strong>أساسيات الخزف</strong></td><td class="text-muted">128 متعلم</td><td class="text-primary">منشورة</td></tr>
+            <tr><td><strong>الخزف المتقدم</strong></td><td class="text-muted">—</td><td class="text-accent">مسودة</td></tr>
+            <tr><td><strong>التلوين على الفخار</strong></td><td class="text-muted">54 متعلم</td><td class="text-primary">منشورة</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:20px; margin-bottom:16px">تقارير وملاحظات</h2>
+        <div class="note-item">متعلم يطلب درساً إضافياً عن الحرق.</div>
+        <div class="note-item">تقرير الأسبوع جاهز للمراجعة.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. إضافة دورة -->
+  <section id="page-add-course" class="page">
+    <div style="max-width:780px; margin:0 auto">
+      <div class="section-title">
+        <span>إضافة دورة أو محتوى</span>
+        <span style="background:var(--border); padding:4px 14px; border-radius:99px; font-size:13px">المعلم</span>
+      </div>
+      <div class="panel">
+        <div class="form-group"><label>عنوان الدورة</label><input class="form-control" placeholder="مثال: أساسيات الخزف"></div>
+        <div class="grid-2">
+          <div class="form-group"><label>التصنيف</label><select class="form-control"><option>خزف</option><option>تطريز</option><option>نجارة</option><option>رسم</option><option>جلديات</option></select></div>
+          <div class="form-group"><label>المستوى</label><select class="form-control"><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select></div>
+        </div>
+        <div class="form-group"><label>وصف الدورة</label><textarea class="form-control"></textarea></div>
+        <h3 style="margin:20px 0 12px">الدروس</h3>
+        <div id="lessons-container">
+          <div class="form-group"><label>عنوان الدرس 1</label><input class="form-control"></div>
+        </div>
+        <div class="upload-zone">اسحب فيديو أو ملف الدرس هنا</div>
+        <div style="margin-bottom:20px"><a class="link-accent" onclick="addLessonField()">+ إضافة درس</a></div>
+        <div style="display:flex; gap:12px; justify-content:flex-end">
+          <button class="btn btn-outline" onclick="toast('تم حفظ الدورة كمسودة')">حفظ كمسودة</button>
+          <button class="btn btn-accent" onclick="toast('تم نشر الدورة بنجاح للمراجعة')">نشر الدورة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. الدعم والتعاون -->
+  <section id="page-support" class="page">
+    <h1 class="section-title">الدعم والتعاون</h1>
+    <div class="chat-layout">
+      <div class="panel">
+        <h3 style="margin-bottom:16px">المحادثات</h3>
+        <div class="chat-list-item active" onclick="selectChat('أ. سلمى', this)">
+          <strong>أ. سلمى</strong>
+          <div class="text-muted" style="font-size:13px">هل وصلك الطين؟</div>
+        </div>
+        <div class="chat-list-item" onclick="selectChat('خالد · نجارة', this)">
+          <strong>خالد · نجارة</strong>
+          <div class="text-muted" style="font-size:13px">نتعاون في مشروع؟</div>
+        </div>
+        <div class="chat-list-item" onclick="selectChat('فريق الدعم', this)">
+          <strong>فريق الدعم</strong>
+          <div class="text-muted" style="font-size:13px">تم حل مشكلتك</div>
+        </div>
+      </div>
+      <div class="panel chat-box">
+        <h3 id="chat-header" style="padding-bottom:14px; border-bottom:1px solid var(--border)">أ. سلمى</h3>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg msg-in">مرحباً، هل تحتاج مساعدة في الدرس؟</div>
+          <div class="msg msg-out">نعم، أريد توضيح الحرق.</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" class="form-control" placeholder="اكتب رسالتك" onkeypress="if(event.key==='Enter') sendMsg()">
+          <button class="btn btn-accent" onclick="sendMsg()">إرسال</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. إعدادات الحساب -->
+  <section id="page-account" class="page">
+    <div style="max-width:780px; margin:0 auto">
+      <h1 class="section-title">إعدادات الحساب</h1>
+      <div class="panel">
+        <h3 style="margin-bottom:18px">البيانات الشخصية</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>الاسم</label><input class="form-control" value="مريم أحمد"></div>
+          <div class="form-group"><label>البريد الإلكتروني</label><input class="form-control" value="name@example.com"></div>
+        </div>
+        <div class="form-group">
+          <label>نوع الحساب</label>
+          <select class="form-control"><option>متعلم</option><option>معلم</option><option>حرفي</option></select>
+        </div>
+        <h3 style="margin:24px 0 18px">تغيير كلمة المرور</h3>
+        <div class="form-group"><label>كلمة المرور الحالية</label><input type="password" class="form-control"></div>
+        <div class="form-group"><label>كلمة المرور الجديدة</label><input type="password" class="form-control"></div>
+        <div style="text-align:left"><button class="btn btn-accent" onclick="toast('تم حفظ التغييرات بنجاح')">حفظ التغييرات</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. لوحة الإدارة -->
+  <section id="page-admin-dashboard" class="page">
+    <div class="section-title">
+      <span>لوحة الإدارة</span>
+      <button class="btn btn-outline btn-sm" onclick="go('admin-courses')">مراجعة المحتوى التعليمي</button>
+    </div>
+    <div class="grid-4" style="margin-bottom:28px">
+      <div class="stat-card"><div class="stat-num">1,240</div><div class="stat-label">مستخدم</div></div>
+      <div class="stat-card"><div class="stat-num">36</div><div class="stat-label">دورة</div></div>
+      <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">ورشة</div></div>
+      <div class="stat-card"><div class="stat-num">58</div><div class="stat-label">طلب تصنيع</div></div>
+    </div>
+    <div class="grid-2" style="grid-template-columns: 1.5fr 1fr; align-items:start">
+      <div class="panel">
+        <h2 style="font-size:20px; margin-bottom:16px">آخر التسجيلات</h2>
+        <table>
+          <thead><tr><th>الاسم</th><th>النوع</th><th>التاريخ</th></tr></thead>
+          <tbody>
+            <tr><td>مريم أحمد</td><td>متعلم</td><td>اليوم</td></tr>
+            <tr><td>كريم سعيد</td><td>معلم</td><td>أمس</td></tr>
+            <tr><td>هدى علي</td><td>حرفي</td><td>أمس</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:20px; margin-bottom:16px">تنبيهات</h2>
+        <div class="note-item">3 دورات بانتظار الموافقة</div>
+        <div class="note-item">2 طلبات تفعيل حساب معلم</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. مراجعة المحتوى التعليمي -->
+  <section id="page-admin-courses" class="page">
+    <div class="section-title">
+      <span>مراجعة المحتوى التعليمي</span>
+      <button class="btn btn-outline btn-sm" onclick="go('admin-dashboard')">العودة للوحة الإدارة</button>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>الدورة</th><th>المعلم</th><th>الحالة</th><th>إجراء</th></tr></thead>
+        <tbody id="admin-courses-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 15. تسجيل الدخول -->
+  <section id="page-login" class="page">
+    <div class="auth-split">
+      <div class="auth-card">
+        <h2 style="font-size:28px; margin-bottom:24px">تسجيل الدخول</h2>
+        <div class="form-group"><label>البريد الإلكتروني</label><input class="form-control" placeholder="name@example.com"></div>
+        <div class="form-group"><label>كلمة المرور</label><input type="password" class="form-control"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; font-size:14px">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer"><input type="checkbox"> تذكرني</label>
+          <a class="link-accent" onclick="go('forgot')">نسيت كلمة المرور؟</a>
+        </div>
+        <button class="btn btn-accent btn-full" onclick="go('home'); toast('أهلاً بعودتك!')">تسجيل الدخول</button>
+        <p style="text-align:center; margin-top:18px; font-size:14px" class="text-muted">ليس لديك حساب؟ <a class="link-accent" onclick="go('register')">إنشاء حساب</a></p>
+      </div>
+      <div class="auth-side">
+        <h2>أهلاً بعودتك</h2>
+        <p>دورات، ورش تدريبية، ومجتمع من المعلمين والحرفيين في مكان واحد.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. إنشاء حساب جديد -->
+  <section id="page-register" class="page">
+    <div class="auth-split">
+      <div class="auth-card">
+        <h2 style="font-size:28px; margin-bottom:24px">إنشاء حساب جديد</h2>
+        <div class="form-group"><label>الاسم الكامل</label><input class="form-control" placeholder="الاسم"></div>
+        <div class="form-group"><label>البريد الإلكتروني</label><input class="form-control" placeholder="name@example.com"></div>
+        <div class="form-group"><label>كلمة المرور</label><input type="password" class="form-control"></div>
+        <div class="form-group">
+          <label>نوع الحساب</label>
+          <div style="display:flex; gap:18px; margin-top:8px">
+            <label style="display:flex; align-items:center; gap:6px"><input type="radio" name="role" checked> متعلم</label>
+            <label style="display:flex; align-items:center; gap:6px"><input type="radio" name="role"> معلم</label>
+            <label style="display:flex; align-items:center; gap:6px"><input type="radio" name="role"> حرفي</label>
+          </div>
+        </div>
+        <button class="btn btn-accent btn-full" onclick="go('home'); toast('تم إنشاء حسابك بنجاح')">إنشاء حساب</button>
+        <p style="text-align:center; margin-top:18px; font-size:14px" class="text-muted">لديك حساب بالفعل؟ <a class="link-accent" onclick="go('login')">تسجيل الدخول</a></p>
+      </div>
+      <div class="auth-side">
+        <h2>ابدأ رحلتك في تعلم الحرف والفنون</h2>
+        <p>دورات، ورش تدريبية، ومجتمع من المعلمين والحرفيين في مكان واحد.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. استعادة كلمة المرور -->
+  <section id="page-forgot" class="page">
+    <div class="auth-card auth-center">
+      <h2 style="font-size:26px; margin-bottom:10px">استعادة كلمة المرور</h2>
+      <p class="text-muted" style="margin-bottom:22px; font-size:14px">اكتب بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة المرور.</p>
+      <div class="form-group"><label>البريد الإلكتروني</label><input class="form-control" placeholder="name@example.com"></div>
+      <button class="btn btn-accent btn-full" onclick="go('otp')">إرسال الرابط</button>
+      <p style="text-align:center; margin-top:16px"><a class="link-accent" onclick="go('login')">العودة لتسجيل الدخول</a></p>
+    </div>
+  </section>
+
+  <!-- 18. رمز التحقق OTP -->
+  <section id="page-otp" class="page">
+    <div class="auth-card auth-center" style="text-align:center">
+      <h2 style="font-size:26px; margin-bottom:10px">أدخل رمز التحقق</h2>
+      <p class="text-muted" style="font-size:14px">أرسلنا رمزاً من 6 أرقام إلى بريدك الإلكتروني.</p>
+      <div class="otp-inputs">
+        <input class="otp-box" maxlength="1" oninput="nextOtp(this)">
+        <input class="otp-box" maxlength="1" oninput="nextOtp(this)">
+        <input class="otp-box" maxlength="1" oninput="nextOtp(this)">
+        <input class="otp-box" maxlength="1" oninput="nextOtp(this)">
+        <input class="otp-box" maxlength="1" oninput="nextOtp(this)">
+        <input class="otp-box" maxlength="1" oninput="nextOtp(this)">
+      </div>
+      <button class="btn btn-accent btn-full" onclick="go('reset')">تحقق</button>
+      <p style="margin-top:16px; font-size:14px" class="text-muted">لم يصلك الرمز؟ <a class="link-accent" onclick="toast('تم إعادة إرسال الرمز')">إعادة الإرسال</a></p>
+      <p style="margin-top:10px; font-size:14px"><a class="link-accent" onclick="go('login')">العودة لتسجيل الدخول</a></p>
+    </div>
+  </section>
+
+  <!-- 19. تعيين كلمة مرور جديدة -->
+  <section id="page-reset" class="page">
+    <div class="auth-card auth-center">
+      <h2 style="font-size:26px; margin-bottom:10px">تعيين كلمة مرور جديدة</h2>
+      <p class="text-muted" style="margin-bottom:22px; font-size:14px">اختر كلمة مرور قوية لا تقل عن 8 أحرف.</p>
+      <div class="form-group"><label>كلمة المرور الجديدة</label><input type="password" class="form-control"></div>
+      <div class="form-group"><label>تأكيد كلمة المرور</label><input type="password" class="form-control"></div>
+      <button class="btn btn-accent btn-full" onclick="go('reset-done')">حفظ كلمة المرور</button>
+    </div>
+  </section>
+
+  <!-- 20. تم تغيير كلمة المرور -->
+  <section id="page-reset-done" class="page">
+    <div class="auth-card auth-center" style="text-align:center">
+      <h2 style="font-size:26px; margin-bottom:10px">تم تغيير كلمة المرور</h2>
+      <p class="text-muted" style="margin-bottom:24px">يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.</p>
+      <button class="btn btn-accent btn-full" onclick="go('login')">تسجيل الدخول</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const coursesData = [
+    { title: 'أساسيات الخزف', teacher: 'أ. سلمى', lessons: 12, cat: 'خزف', c: 'c1' },
+    { title: 'التطريز اليدوي', teacher: 'أ. هدى', lessons: 9, cat: 'تطريز', c: 'c2' },
+    { title: 'النحت على الخشب', teacher: 'م. كريم', lessons: 15, cat: 'نجارة', c: 'c3' },
+    { title: 'الألوان المائية', teacher: 'أ. نور', lessons: 10, cat: 'رسم', c: 'c4' },
+    { title: 'الجلديات للمبتدئين', teacher: 'أ. رامي', lessons: 8, cat: 'جلديات', c: 'c1' },
+    { title: 'النسيج اليدوي', teacher: 'أ. منى', lessons: 11, cat: 'نسيج', c: 'c2' },
+    { title: 'الخزف المتقدم', teacher: 'أ. سلمى', lessons: 14, cat: 'خزف', c: 'c3' },
+    { title: 'الرسم على الفخار', teacher: 'أ. نور', lessons: 7, cat: 'رسم', c: 'c4' }
+  ];
+
+  const workshopsData = [
+    { title: 'ورشة الفخار', meta: 'الخميس · 5 م · 20 مقعداً', status: 'القادمة', c: 'c1' },
+    { title: 'ورشة الجلد', meta: 'السبت · 3 م · 15 مقعداً', status: 'القادمة', c: 'c2' },
+    { title: 'ورشة النسيج', meta: 'الأحد · 6 م · 12 مقعداً', status: 'القادمة', c: 'c3' },
+    { title: 'ورشة الرسم', meta: 'الاثنين · 4 م · 25 مقعداً', status: 'حضرتها', c: 'c4' },
+    { title: 'ورشة التطريز', meta: 'الثلاثاء · 5 م · 18 مقعداً', status: 'القادمة', c: 'c1' },
+    { title: 'ورشة النجارة', meta: 'الأربعاء · 6 م · 10 مقاعد', status: 'حضرتها', c: 'c2' }
+  ];
+
+  const artisansData = [
+    { name: 'أحمد · خزف', works: '24 عملاً', cat: 'خزف', c: 'c1' },
+    { name: 'سمر · تطريز', works: '18 عملاً', cat: 'تطريز', c: 'c2' },
+    { name: 'خالد · نجارة', works: '31 عملاً', cat: 'نجارة', c: 'c3' },
+    { name: 'ليلى · جلديات', works: '12 عملاً', cat: 'جلديات', c: 'c4' },
+    { name: 'محمود · نسيج', works: '9 أعمال', cat: 'نسيج', c: 'c1' },
+    { name: 'هبة · رسم', works: '27 عملاً', cat: 'رسم', c: 'c2' },
+    { name: 'علي · نحت', works: '15 عملاً', cat: 'نجارة', c: 'c3' },
+    { name: 'دينا · فخار', works: '20 عملاً', cat: 'خزف', c: 'c4' }
+  ];
+
+  let adminCourses = [
+    { title: 'الخزف المتقدم', teacher: 'أ. سلمى', status: 'بانتظار الموافقة' },
+    { title: 'الرسم على الفخار', teacher: 'أ. نور', status: 'بانتظار الموافقة' },
+    { title: 'أساسيات الخزف', teacher: 'أ. سلمى', status: 'منشورة' },
+    { title: 'التطريز اليدوي', teacher: 'أ. هدى', status: 'منشورة' }
+  ];
+
+  let courseFilter = 'الكل', workshopFilter = 'القادمة', artisanFilter = 'الكل', lessonCount = 1;
+
+  function go(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === page));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2800);
+  }
+
+  function renderCourses() {
+    const q = document.getElementById('course-search').value.trim();
+    const list = coursesData.filter(c => (courseFilter === 'الكل' || c.cat === courseFilter) && (!q || c.title.includes(q) || c.teacher.includes(q)));
+    document.getElementById('courses-grid').innerHTML = list.map(c => `
+      <div class="card" onclick="go('course-detail')" style="cursor:pointer">
+        <div class="card-img ${c.c}"></div>
+        <div class="card-body">
+          <div class="card-title">${c.title}</div>
+          <div class="card-meta">${c.teacher} · ${c.lessons} دروس</div>
+          <div class="badge-free">مجاني</div>
+        </div>
+      </div>`).join('');
+  }
+
+  function setCourseFilter(cat, el) {
+    courseFilter = cat;
+    el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    renderCourses();
+  }
+
+  function filterHome(cat) {
+    courseFilter = cat;
+    go('courses');
+    document.querySelectorAll('#course-pills .pill').forEach(p => p.classList.toggle('active', p.textContent === cat));
+    renderCourses();
+  }
+
+  function renderWorkshops() {
+    const list = workshopsData.filter(w => workshopFilter === 'الكل' || w.status === workshopFilter);
+    document.getElementById('workshops-grid').innerHTML = list.map(w => `
+      <div class="card">
+        <div class="card-img ${w.c}"></div>
+        <div class="card-body">
+          <div class="card-title">${w.title}</div>
+          <div class="card-meta">${w.meta}</div>
+          <button class="btn btn-accent btn-full btn-sm" onclick="toast('تم تسجيلك في ${w.title}')">سجل الآن</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function setWorkshopFilter(st, el) {
+    workshopFilter = st;
+    el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    renderWorkshops();
+  }
+
+  function renderArtisans() {
+    const q = document.getElementById('artisan-search').value.trim();
+    const list = artisansData.filter(a => (artisanFilter === 'الكل' || a.cat === artisanFilter) && (!q || a.name.includes(q)));
+    document.getElementById('artisans-grid').innerHTML = list.map(a => `
+      <div class="card">
+        <div class="card-img ${a.c}"></div>
+        <div class="card-body">
+          <div class="card-title">${a.name}</div>
+          <div class="card-meta">${a.works}</div>
+          <button class="btn btn-outline btn-full btn-sm" onclick="go('artisan-profile')">عرض الملف</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function setArtisanFilter(cat, el) {
+    artisanFilter = cat;
+    el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    renderArtisans();
+  }
+
+  function renderAdminCourses() {
+    document.getElementById('admin-courses-body').innerHTML = adminCourses.map((c, i) => `
+      <tr>
+        <td><strong>${c.title}</strong></td>
+        <td>${c.teacher}</td>
+        <td class="${c.status === 'منشورة' ? 'text-primary' : 'text-accent'}">${c.status}</td>
+        <td>${c.status === 'منشورة'
+          ? `<a class="link-accent" onclick="go('course-detail')">عرض</a>`
+          : `<a class="link-accent" onclick="approveCourse(${i})">اعتماد</a>`}</td>
+      </tr>`).join('');
+  }
+
+  function approveCourse(i) {
+    adminCourses[i].status = 'منشورة';
+    renderAdminCourses();
+    toast('تم اعتماد الدورة ونشرها بنجاح');
+  }
+
+  function showCert(title, teacher, date) {
+    document.getElementById('cert-course').textContent = title;
+    document.getElementById('cert-meta').textContent = `المعلم: ${teacher} · ${date}`;
+    go('certificate');
+  }
+
+  function addLessonField() {
+    lessonCount++;
+    const div = document.createElement('div');
+    div.className = 'form-group';
+    div.innerHTML = `<label>عنوان الدرس ${lessonCount}</label><input class="form-control">`;
+    document.getElementById('lessons-container').appendChild(div);
+  }
+
+  function selectChat(name, el) {
+    document.querySelectorAll('.chat-list-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('chat-header').textContent = name;
+  }
+
+  function sendMsg() {
+    const inp = document.getElementById('chat-input');
+    if (!inp.value.trim()) return;
+    const div = document.createElement('div');
+    div.className = 'msg msg-out';
+    div.textContent = inp.value;
+    document.getElementById('chat-messages').appendChild(div);
+    inp.value = '';
+  }
+
+  function nextOtp(el) {
+    if (el.value && el.nextElementSibling) el.nextElementSibling.focus();
+  }
+
+  renderCourses();
+  renderWorkshops();
+  renderArtisans();
+  renderAdminCourses();
+</script>
+</body>
+</html>
